@@ -24,13 +24,3 @@ class FailingAgent(BaseAgent):
 def anyio_backend() -> str:
     """Run anyio-marked async tests on the asyncio backend only."""
     return "asyncio"
-
-
-@pytest.fixture
-def mock_agent() -> MockAgent:
-    return MockAgent(name="rag")
-
-
-@pytest.fixture
-def failing_agent() -> FailingAgent:
-    return FailingAgent(name="rag")

@@ -7,12 +7,16 @@ routers (agents, evaluation, etc.) will be wired in here as the platform grows.
 
 from fastapi import FastAPI
 
+from app.api.routes import router as api_router
+
 app = FastAPI(
     title="Agent Orchestration Platform",
     description="A full-stack platform for building, executing, evaluating, "
     "and monitoring AI agents.",
     version="0.1.0",
 )
+
+app.include_router(api_router)
 
 
 @app.get("/health", tags=["health"])

@@ -58,3 +58,13 @@ class AgentResponse(BaseModel):
     status: AgentStatus
     output: str
     latency_ms: float
+
+
+class AgentListResponse(BaseModel):
+    """List of registered agent names.
+
+    Attributes:
+        agents: Sorted names of all agents currently registered.
+    """
+
+    agents: list[str]
