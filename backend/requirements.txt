@@ -3,4 +3,5 @@ uvicorn
 pydantic
 pydantic-settings
 pytest
+anyio
 httpx
