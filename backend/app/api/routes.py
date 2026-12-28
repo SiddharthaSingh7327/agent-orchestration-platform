@@ -11,6 +11,7 @@ from app.agents.registry import AgentNotFoundError, AgentRegistry
 from app.core.container import get_orchestrator, get_registry
 from app.models.schemas import AgentListResponse, AgentRequest, AgentResponse
 from app.services.orchestrator import Orchestrator
+from app.services.routing.exceptions import RoutingError
 
 router = APIRouter(prefix="/api/v1", tags=["agents"])
 
@@ -31,7 +32,8 @@ async def execute(
     """Execute a request via automatic routing or explicit agent selection.
 
     Pydantic validates the body (e.g. empty queries yield HTTP 422). An
-    explicitly requested but unregistered agent yields HTTP 404.
+    explicitly requested but unregistered agent yields HTTP 404. A failure of
+    LLM-only routing yields a sanitized HTTP 502.
     """
     try:
         return await orchestrator.run(request)
@@ -41,4 +43,11 @@ async def execute(
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
             detail=f"Requested agent '{requested}' is not available.",
+        ) from None
+    except RoutingError:
+        # Sanitized: no provider internals are exposed to the client.
+        raise HTTPException(
+            status_code=status.HTTP_502_BAD_GATEWAY,
+            detail="Automatic routing is temporarily unavailable. "
+            "Please retry or specify an agent explicitly.",
         ) from None

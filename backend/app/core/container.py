@@ -18,7 +18,7 @@ from app.llm.providers.mock import MockLLMProvider
 from app.llm.providers.openai_provider import OpenAIProvider
 from app.llm.registry import LLMProviderRegistry
 from app.services.orchestrator import Orchestrator
-from app.services.router import KeywordRouter
+from app.services.routing.factory import build_router
 
 
 def build_registry() -> AgentRegistry:
@@ -80,7 +80,14 @@ def get_llm_registry() -> LLMProviderRegistry:
     return build_llm_registry()
 
 
+def build_orchestrator(settings: Settings | None = None) -> Orchestrator:
+    """Build an orchestrator wired with the configured routing strategy."""
+    settings = settings or get_settings()
+    router = build_router(settings, get_llm_registry())
+    return Orchestrator(registry=get_registry(), router=router)
+
+
 @lru_cache(maxsize=1)
 def get_orchestrator() -> Orchestrator:
     """Return the process-wide orchestrator singleton."""
-    return Orchestrator(registry=get_registry(), router=KeywordRouter())
+    return build_orchestrator()

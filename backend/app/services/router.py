@@ -15,6 +15,11 @@ The default route is ``rag`` because retrieval-augmented generation is the most
 general-purpose handler for open-ended knowledge questions.
 """
 
+import time
+
+from app.services.routing.base import BaseRouter
+from app.services.routing.schemas import RoutingDecision, RoutingStrategy
+
 # Canonical agent names used across the platform.
 RAG_AGENT = "rag"
 SQL_AGENT = "sql"
@@ -32,11 +37,13 @@ SEARCH_KEYWORDS: frozenset[str] = frozenset(
 )
 
 
-class KeywordRouter:
+class KeywordRouter(BaseRouter):
     """Routes queries to an agent name based on keyword matching."""
 
+    strategy = RoutingStrategy.KEYWORD
+
     def route(self, query: str) -> str:
-        """Select the target agent name for a query.
+        """Select the target agent name for a query (synchronous, legacy API).
 
         Args:
             query: The user's query text.
@@ -51,3 +58,14 @@ class KeywordRouter:
         if any(keyword in lowered for keyword in SEARCH_KEYWORDS):
             return SEARCH_AGENT
         return DEFAULT_ROUTE
+
+    async def decide(self, query: str) -> RoutingDecision:
+        """Return a :class:`RoutingDecision` based on keyword matching."""
+        start = time.perf_counter()
+        agent = self.route(query)
+        latency_ms = (time.perf_counter() - start) * 1000
+        return RoutingDecision(
+            agent=agent,
+            strategy=RoutingStrategy.KEYWORD,
+            latency_ms=round(latency_ms, 3),
+        )

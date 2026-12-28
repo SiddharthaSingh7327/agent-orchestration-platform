@@ -48,6 +48,12 @@ class Settings(BaseSettings):
     # Request timeout (seconds) applied to real provider SDK calls.
     llm_timeout_seconds: float = 30.0
 
+    # Routing configuration. Keyword routing is the default for backward
+    # compatibility; llm/hybrid use the configured provider and (optional) model.
+    routing_strategy: str = "keyword"
+    routing_provider: str = "mock"
+    routing_model: str | None = None
+
 
 @lru_cache(maxsize=1)
 def get_settings() -> Settings:
