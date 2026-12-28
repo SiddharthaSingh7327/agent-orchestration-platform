@@ -5,3 +5,8 @@ pydantic-settings
 pytest
 anyio
 httpx
+
+# LLM provider SDKs (imported lazily; only needed to call real providers).
+openai
+google-genai
+groq

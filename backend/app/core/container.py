@@ -11,7 +11,11 @@ from app.agents.rag_agent import RAGAgent
 from app.agents.registry import AgentRegistry
 from app.agents.search_agent import SearchAgent
 from app.agents.sql_agent import SQLAgent
+from app.core.config import Settings, get_settings
+from app.llm.providers.gemini_provider import GeminiProvider
+from app.llm.providers.groq_provider import GroqProvider
 from app.llm.providers.mock import MockLLMProvider
+from app.llm.providers.openai_provider import OpenAIProvider
 from app.llm.registry import LLMProviderRegistry
 from app.services.orchestrator import Orchestrator
 from app.services.router import KeywordRouter
@@ -26,10 +30,41 @@ def build_registry() -> AgentRegistry:
     return registry
 
 
-def build_llm_registry() -> LLMProviderRegistry:
-    """Create an LLM provider registry with the offline mock provider."""
+def build_llm_registry(settings: Settings | None = None) -> LLMProviderRegistry:
+    """Create an LLM provider registry.
+
+    The offline mock provider is always registered. Each real provider is
+    registered only when its corresponding API key is configured, so the
+    application runs fine with no credentials at all.
+    """
+    settings = settings or get_settings()
     registry = LLMProviderRegistry()
     registry.register(MockLLMProvider())
+
+    if settings.openai_api_key:
+        registry.register(
+            OpenAIProvider(
+                api_key=settings.openai_api_key,
+                default_model=settings.openai_model,
+                timeout=settings.llm_timeout_seconds,
+            )
+        )
+    if settings.gemini_api_key:
+        registry.register(
+            GeminiProvider(
+                api_key=settings.gemini_api_key,
+                default_model=settings.gemini_model,
+                timeout=settings.llm_timeout_seconds,
+            )
+        )
+    if settings.groq_api_key:
+        registry.register(
+            GroqProvider(
+                api_key=settings.groq_api_key,
+                default_model=settings.groq_model,
+                timeout=settings.llm_timeout_seconds,
+            )
+        )
     return registry
 
 

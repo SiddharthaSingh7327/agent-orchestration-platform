@@ -40,6 +40,14 @@ class Settings(BaseSettings):
     default_temperature: float = 0.7
     default_max_tokens: int = 512
 
+    # Per-provider default model names (override via *_MODEL env vars).
+    openai_model: str = "gpt-4o-mini"
+    gemini_model: str = "gemini-1.5-flash"
+    groq_model: str = "llama-3.1-8b-instant"
+
+    # Request timeout (seconds) applied to real provider SDK calls.
+    llm_timeout_seconds: float = 30.0
+
 
 @lru_cache(maxsize=1)
 def get_settings() -> Settings:
