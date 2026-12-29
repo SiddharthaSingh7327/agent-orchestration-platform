@@ -106,7 +106,8 @@ class LLMRouter(BaseRouter):
         return RoutingDecision(
             agent=agent,
             strategy=RoutingStrategy.LLM,
-            provider=self._provider.name,
+            # Use the response's provider so fallback reports the real generator.
+            provider=response.provider,
             model=response.model,
             latency_ms=round(latency_ms, 3),
             input_tokens=response.input_tokens,

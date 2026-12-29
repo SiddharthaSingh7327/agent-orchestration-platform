@@ -54,6 +54,15 @@ class Settings(BaseSettings):
     routing_provider: str = "mock"
     routing_model: str | None = None
 
+    # Cross-provider LLM fallback. Disabled by default. When enabled, the
+    # ordered chain (comma-separated provider names) is used instead of the
+    # single routing provider. Each provider uses its own configured model.
+    llm_fallback_enabled: bool = False
+    llm_fallback_chain: str = ""
+    llm_fallback_max_attempts_per_provider: int = 1
+    llm_fallback_backoff_base_seconds: float = 0.2
+    llm_fallback_overall_timeout_seconds: float = 30.0
+
 
 @lru_cache(maxsize=1)
 def get_settings() -> Settings:
