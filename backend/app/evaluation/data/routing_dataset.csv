@@ -1,0 +1,301 @@
+id,text,expected,difficulty,category,group_id
+rag-00-straightforward,What is our onboarding policy?,rag,easy,straightforward,rag-00
+rag-00-paraphrase,Please summarize our onboarding policy for me.,rag,medium,paraphrase,rag-00
+rag-00-misleading_keywords,"According to our internal documentation, what is the latest guidance in our onboarding policy?",rag,hard,misleading_keywords,rag-00
+rag-00-challenging,A teammate is confused about our onboarding policy; walk me through what it covers and why it matters.,rag,hard,challenging,rag-00
+rag-01-straightforward,What is our parental leave policy?,rag,easy,straightforward,rag-01
+rag-01-paraphrase,Please summarize our parental leave policy for me.,rag,medium,paraphrase,rag-01
+rag-01-misleading_keywords,"According to our internal documentation, what is the latest guidance in our parental leave policy?",rag,hard,misleading_keywords,rag-01
+rag-01-challenging,A teammate is confused about our parental leave policy; walk me through what it covers and why it matters.,rag,hard,challenging,rag-01
+rag-02-straightforward,What is our remote work guidelines?,rag,easy,straightforward,rag-02
+rag-02-paraphrase,Please summarize our remote work guidelines for me.,rag,medium,paraphrase,rag-02
+rag-02-misleading_keywords,"According to our internal documentation, what is the latest guidance in our remote work guidelines?",rag,hard,misleading_keywords,rag-02
+rag-02-challenging,A teammate is confused about our remote work guidelines; walk me through what it covers and why it matters.,rag,hard,challenging,rag-02
+rag-03-straightforward,What is our expense reimbursement process?,rag,easy,straightforward,rag-03
+rag-03-paraphrase,Please summarize our expense reimbursement process for me.,rag,medium,paraphrase,rag-03
+rag-03-misleading_keywords,"According to our internal documentation, what is the latest guidance in our expense reimbursement process?",rag,hard,misleading_keywords,rag-03
+rag-03-challenging,A teammate is confused about our expense reimbursement process; walk me through what it covers and why it matters.,rag,hard,challenging,rag-03
+rag-04-straightforward,What is our security best practices?,rag,easy,straightforward,rag-04
+rag-04-paraphrase,Please summarize our security best practices for me.,rag,medium,paraphrase,rag-04
+rag-04-misleading_keywords,"According to our internal documentation, what is the latest guidance in our security best practices?",rag,hard,misleading_keywords,rag-04
+rag-04-challenging,A teammate is confused about our security best practices; walk me through what it covers and why it matters.,rag,hard,challenging,rag-04
+rag-05-straightforward,What is our code review process?,rag,easy,straightforward,rag-05
+rag-05-paraphrase,Please summarize our code review process for me.,rag,medium,paraphrase,rag-05
+rag-05-misleading_keywords,"According to our internal documentation, what is the latest guidance in our code review process?",rag,hard,misleading_keywords,rag-05
+rag-05-challenging,A teammate is confused about our code review process; walk me through what it covers and why it matters.,rag,hard,challenging,rag-05
+rag-06-straightforward,What is our incident response runbook?,rag,easy,straightforward,rag-06
+rag-06-paraphrase,Please summarize our incident response runbook for me.,rag,medium,paraphrase,rag-06
+rag-06-misleading_keywords,"According to our internal documentation, what is the latest guidance in our incident response runbook?",rag,hard,misleading_keywords,rag-06
+rag-06-challenging,A teammate is confused about our incident response runbook; walk me through what it covers and why it matters.,rag,hard,challenging,rag-06
+rag-07-straightforward,What is our data retention policy?,rag,easy,straightforward,rag-07
+rag-07-paraphrase,Please summarize our data retention policy for me.,rag,medium,paraphrase,rag-07
+rag-07-misleading_keywords,"According to our internal documentation, what is the latest guidance in our data retention policy?",rag,hard,misleading_keywords,rag-07
+rag-07-challenging,A teammate is confused about our data retention policy; walk me through what it covers and why it matters.,rag,hard,challenging,rag-07
+rag-08-straightforward,What is our vacation accrual rules?,rag,easy,straightforward,rag-08
+rag-08-paraphrase,Please summarize our vacation accrual rules for me.,rag,medium,paraphrase,rag-08
+rag-08-misleading_keywords,"According to our internal documentation, what is the latest guidance in our vacation accrual rules?",rag,hard,misleading_keywords,rag-08
+rag-08-challenging,A teammate is confused about our vacation accrual rules; walk me through what it covers and why it matters.,rag,hard,challenging,rag-08
+rag-09-straightforward,What is our benefits enrollment process?,rag,easy,straightforward,rag-09
+rag-09-paraphrase,Please summarize our benefits enrollment process for me.,rag,medium,paraphrase,rag-09
+rag-09-misleading_keywords,"According to our internal documentation, what is the latest guidance in our benefits enrollment process?",rag,hard,misleading_keywords,rag-09
+rag-09-challenging,A teammate is confused about our benefits enrollment process; walk me through what it covers and why it matters.,rag,hard,challenging,rag-09
+rag-10-straightforward,What is our performance review cycle?,rag,easy,straightforward,rag-10
+rag-10-paraphrase,Please summarize our performance review cycle for me.,rag,medium,paraphrase,rag-10
+rag-10-misleading_keywords,"According to our internal documentation, what is the latest guidance in our performance review cycle?",rag,hard,misleading_keywords,rag-10
+rag-10-challenging,A teammate is confused about our performance review cycle; walk me through what it covers and why it matters.,rag,hard,challenging,rag-10
+rag-11-straightforward,What is our travel booking rules?,rag,easy,straightforward,rag-11
+rag-11-paraphrase,Please summarize our travel booking rules for me.,rag,medium,paraphrase,rag-11
+rag-11-misleading_keywords,"According to our internal documentation, what is the latest guidance in our travel booking rules?",rag,hard,misleading_keywords,rag-11
+rag-11-challenging,A teammate is confused about our travel booking rules; walk me through what it covers and why it matters.,rag,hard,challenging,rag-11
+rag-12-straightforward,What is our procurement process?,rag,easy,straightforward,rag-12
+rag-12-paraphrase,Please summarize our procurement process for me.,rag,medium,paraphrase,rag-12
+rag-12-misleading_keywords,"According to our internal documentation, what is the latest guidance in our procurement process?",rag,hard,misleading_keywords,rag-12
+rag-12-challenging,A teammate is confused about our procurement process; walk me through what it covers and why it matters.,rag,hard,challenging,rag-12
+rag-13-straightforward,What is our brand guidelines?,rag,easy,straightforward,rag-13
+rag-13-paraphrase,Please summarize our brand guidelines for me.,rag,medium,paraphrase,rag-13
+rag-13-misleading_keywords,"According to our internal documentation, what is the latest guidance in our brand guidelines?",rag,hard,misleading_keywords,rag-13
+rag-13-challenging,A teammate is confused about our brand guidelines; walk me through what it covers and why it matters.,rag,hard,challenging,rag-13
+rag-14-straightforward,What is our API deprecation policy?,rag,easy,straightforward,rag-14
+rag-14-paraphrase,Please summarize our API deprecation policy for me.,rag,medium,paraphrase,rag-14
+rag-14-misleading_keywords,"According to our internal documentation, what is the latest guidance in our API deprecation policy?",rag,hard,misleading_keywords,rag-14
+rag-14-challenging,A teammate is confused about our API deprecation policy; walk me through what it covers and why it matters.,rag,hard,challenging,rag-14
+rag-15-straightforward,What is our password rotation rules?,rag,easy,straightforward,rag-15
+rag-15-paraphrase,Please summarize our password rotation rules for me.,rag,medium,paraphrase,rag-15
+rag-15-misleading_keywords,"According to our internal documentation, what is the latest guidance in our password rotation rules?",rag,hard,misleading_keywords,rag-15
+rag-15-challenging,A teammate is confused about our password rotation rules; walk me through what it covers and why it matters.,rag,hard,challenging,rag-15
+rag-16-straightforward,What is our laptop replacement policy?,rag,easy,straightforward,rag-16
+rag-16-paraphrase,Please summarize our laptop replacement policy for me.,rag,medium,paraphrase,rag-16
+rag-16-misleading_keywords,"According to our internal documentation, what is the latest guidance in our laptop replacement policy?",rag,hard,misleading_keywords,rag-16
+rag-16-challenging,A teammate is confused about our laptop replacement policy; walk me through what it covers and why it matters.,rag,hard,challenging,rag-16
+rag-17-straightforward,What is our diversity and inclusion training?,rag,easy,straightforward,rag-17
+rag-17-paraphrase,Please summarize our diversity and inclusion training for me.,rag,medium,paraphrase,rag-17
+rag-17-misleading_keywords,"According to our internal documentation, what is the latest guidance in our diversity and inclusion training?",rag,hard,misleading_keywords,rag-17
+rag-17-challenging,A teammate is confused about our diversity and inclusion training; walk me through what it covers and why it matters.,rag,hard,challenging,rag-17
+rag-18-straightforward,What is our open source contribution policy?,rag,easy,straightforward,rag-18
+rag-18-paraphrase,Please summarize our open source contribution policy for me.,rag,medium,paraphrase,rag-18
+rag-18-misleading_keywords,"According to our internal documentation, what is the latest guidance in our open source contribution policy?",rag,hard,misleading_keywords,rag-18
+rag-18-challenging,A teammate is confused about our open source contribution policy; walk me through what it covers and why it matters.,rag,hard,challenging,rag-18
+rag-19-straightforward,What is our customer refund policy?,rag,easy,straightforward,rag-19
+rag-19-paraphrase,Please summarize our customer refund policy for me.,rag,medium,paraphrase,rag-19
+rag-19-misleading_keywords,"According to our internal documentation, what is the latest guidance in our customer refund policy?",rag,hard,misleading_keywords,rag-19
+rag-19-challenging,A teammate is confused about our customer refund policy; walk me through what it covers and why it matters.,rag,hard,challenging,rag-19
+rag-20-straightforward,What is our service level agreement definitions?,rag,easy,straightforward,rag-20
+rag-20-paraphrase,Please summarize our service level agreement definitions for me.,rag,medium,paraphrase,rag-20
+rag-20-misleading_keywords,"According to our internal documentation, what is the latest guidance in our service level agreement definitions?",rag,hard,misleading_keywords,rag-20
+rag-20-challenging,A teammate is confused about our service level agreement definitions; walk me through what it covers and why it matters.,rag,hard,challenging,rag-20
+rag-21-straightforward,What is our release management process?,rag,easy,straightforward,rag-21
+rag-21-paraphrase,Please summarize our release management process for me.,rag,medium,paraphrase,rag-21
+rag-21-misleading_keywords,"According to our internal documentation, what is the latest guidance in our release management process?",rag,hard,misleading_keywords,rag-21
+rag-21-challenging,A teammate is confused about our release management process; walk me through what it covers and why it matters.,rag,hard,challenging,rag-21
+rag-22-straightforward,What is our on-call compensation policy?,rag,easy,straightforward,rag-22
+rag-22-paraphrase,Please summarize our on-call compensation policy for me.,rag,medium,paraphrase,rag-22
+rag-22-misleading_keywords,"According to our internal documentation, what is the latest guidance in our on-call compensation policy?",rag,hard,misleading_keywords,rag-22
+rag-22-challenging,A teammate is confused about our on-call compensation policy; walk me through what it covers and why it matters.,rag,hard,challenging,rag-22
+rag-23-straightforward,What is our office access rules?,rag,easy,straightforward,rag-23
+rag-23-paraphrase,Please summarize our office access rules for me.,rag,medium,paraphrase,rag-23
+rag-23-misleading_keywords,"According to our internal documentation, what is the latest guidance in our office access rules?",rag,hard,misleading_keywords,rag-23
+rag-23-challenging,A teammate is confused about our office access rules; walk me through what it covers and why it matters.,rag,hard,challenging,rag-23
+rag-24-straightforward,What is our data privacy handling procedure?,rag,easy,straightforward,rag-24
+rag-24-paraphrase,Please summarize our data privacy handling procedure for me.,rag,medium,paraphrase,rag-24
+rag-24-misleading_keywords,"According to our internal documentation, what is the latest guidance in our data privacy handling procedure?",rag,hard,misleading_keywords,rag-24
+rag-24-challenging,A teammate is confused about our data privacy handling procedure; walk me through what it covers and why it matters.,rag,hard,challenging,rag-24
+sql-00-straightforward,Query the database for the total revenue last quarter.,sql,easy,straightforward,sql-00
+sql-00-paraphrase,Pull the total revenue last quarter from our tables.,sql,medium,paraphrase,sql-00
+sql-00-misleading_keywords,"Based on today's figures, what is the total revenue last quarter?",sql,hard,misleading_keywords,sql-00
+sql-00-challenging,Leadership needs the exact figure for the total revenue last quarter; compute it from our records.,sql,hard,challenging,sql-00
+sql-01-straightforward,Query the database for the number of active users this month.,sql,easy,straightforward,sql-01
+sql-01-paraphrase,Pull the number of active users this month from our tables.,sql,medium,paraphrase,sql-01
+sql-01-misleading_keywords,"Based on today's figures, what is the number of active users this month?",sql,hard,misleading_keywords,sql-01
+sql-01-challenging,Leadership needs the exact figure for the number of active users this month; compute it from our records.,sql,hard,challenging,sql-01
+sql-02-straightforward,Query the database for the count of orders per region.,sql,easy,straightforward,sql-02
+sql-02-paraphrase,Pull the count of orders per region from our tables.,sql,medium,paraphrase,sql-02
+sql-02-misleading_keywords,"Based on today's figures, what is the count of orders per region?",sql,hard,misleading_keywords,sql-02
+sql-02-challenging,Leadership needs the exact figure for the count of orders per region; compute it from our records.,sql,hard,challenging,sql-02
+sql-03-straightforward,Query the database for the average order value by country.,sql,easy,straightforward,sql-03
+sql-03-paraphrase,Pull the average order value by country from our tables.,sql,medium,paraphrase,sql-03
+sql-03-misleading_keywords,"Based on today's figures, what is the average order value by country?",sql,hard,misleading_keywords,sql-03
+sql-03-challenging,Leadership needs the exact figure for the average order value by country; compute it from our records.,sql,hard,challenging,sql-03
+sql-04-straightforward,Query the database for the top ten customers by lifetime spend.,sql,easy,straightforward,sql-04
+sql-04-paraphrase,Pull the top ten customers by lifetime spend from our tables.,sql,medium,paraphrase,sql-04
+sql-04-misleading_keywords,"Based on today's figures, what is the top ten customers by lifetime spend?",sql,hard,misleading_keywords,sql-04
+sql-04-challenging,Leadership needs the exact figure for the top ten customers by lifetime spend; compute it from our records.,sql,hard,challenging,sql-04
+sql-05-straightforward,Query the database for the number of churned subscriptions last month.,sql,easy,straightforward,sql-05
+sql-05-paraphrase,Pull the number of churned subscriptions last month from our tables.,sql,medium,paraphrase,sql-05
+sql-05-misleading_keywords,"Based on today's figures, what is the number of churned subscriptions last month?",sql,hard,misleading_keywords,sql-05
+sql-05-challenging,Leadership needs the exact figure for the number of churned subscriptions last month; compute it from our records.,sql,hard,challenging,sql-05
+sql-06-straightforward,Query the database for the inventory level for each warehouse.,sql,easy,straightforward,sql-06
+sql-06-paraphrase,Pull the inventory level for each warehouse from our tables.,sql,medium,paraphrase,sql-06
+sql-06-misleading_keywords,"Based on today's figures, what is the inventory level for each warehouse?",sql,hard,misleading_keywords,sql-06
+sql-06-challenging,Leadership needs the exact figure for the inventory level for each warehouse; compute it from our records.,sql,hard,challenging,sql-06
+sql-07-straightforward,Query the database for the employee headcount per department.,sql,easy,straightforward,sql-07
+sql-07-paraphrase,Pull the employee headcount per department from our tables.,sql,medium,paraphrase,sql-07
+sql-07-misleading_keywords,"Based on today's figures, what is the employee headcount per department?",sql,hard,misleading_keywords,sql-07
+sql-07-challenging,Leadership needs the exact figure for the employee headcount per department; compute it from our records.,sql,hard,challenging,sql-07
+sql-08-straightforward,Query the database for the number of failed payments yesterday.,sql,easy,straightforward,sql-08
+sql-08-paraphrase,Pull the number of failed payments yesterday from our tables.,sql,medium,paraphrase,sql-08
+sql-08-misleading_keywords,"Based on today's figures, what is the number of failed payments yesterday?",sql,hard,misleading_keywords,sql-08
+sql-08-challenging,Leadership needs the exact figure for the number of failed payments yesterday; compute it from our records.,sql,hard,challenging,sql-08
+sql-09-straightforward,Query the database for the refund totals grouped by month.,sql,easy,straightforward,sql-09
+sql-09-paraphrase,Pull the refund totals grouped by month from our tables.,sql,medium,paraphrase,sql-09
+sql-09-misleading_keywords,"Based on today's figures, what is the refund totals grouped by month?",sql,hard,misleading_keywords,sql-09
+sql-09-challenging,Leadership needs the exact figure for the refund totals grouped by month; compute it from our records.,sql,hard,challenging,sql-09
+sql-10-straightforward,Query the database for the number of signups per day last week.,sql,easy,straightforward,sql-10
+sql-10-paraphrase,Pull the number of signups per day last week from our tables.,sql,medium,paraphrase,sql-10
+sql-10-misleading_keywords,"Based on today's figures, what is the number of signups per day last week?",sql,hard,misleading_keywords,sql-10
+sql-10-challenging,Leadership needs the exact figure for the number of signups per day last week; compute it from our records.,sql,hard,challenging,sql-10
+sql-11-straightforward,Query the database for the average session duration per user.,sql,easy,straightforward,sql-11
+sql-11-paraphrase,Pull the average session duration per user from our tables.,sql,medium,paraphrase,sql-11
+sql-11-misleading_keywords,"Based on today's figures, what is the average session duration per user?",sql,hard,misleading_keywords,sql-11
+sql-11-challenging,Leadership needs the exact figure for the average session duration per user; compute it from our records.,sql,hard,challenging,sql-11
+sql-12-straightforward,Query the database for the list of products that were never ordered.,sql,easy,straightforward,sql-12
+sql-12-paraphrase,Pull the list of products that were never ordered from our tables.,sql,medium,paraphrase,sql-12
+sql-12-misleading_keywords,"Based on today's figures, what is the list of products that were never ordered?",sql,hard,misleading_keywords,sql-12
+sql-12-challenging,Leadership needs the exact figure for the list of products that were never ordered; compute it from our records.,sql,hard,challenging,sql-12
+sql-13-straightforward,Query the database for the ten highest paid employees.,sql,easy,straightforward,sql-13
+sql-13-paraphrase,Pull the ten highest paid employees from our tables.,sql,medium,paraphrase,sql-13
+sql-13-misleading_keywords,"Based on today's figures, what is the ten highest paid employees?",sql,hard,misleading_keywords,sql-13
+sql-13-challenging,Leadership needs the exact figure for the ten highest paid employees; compute it from our records.,sql,hard,challenging,sql-13
+sql-14-straightforward,Query the database for the number of orders above five hundred dollars.,sql,easy,straightforward,sql-14
+sql-14-paraphrase,Pull the number of orders above five hundred dollars from our tables.,sql,medium,paraphrase,sql-14
+sql-14-misleading_keywords,"Based on today's figures, what is the number of orders above five hundred dollars?",sql,hard,misleading_keywords,sql-14
+sql-14-challenging,Leadership needs the exact figure for the number of orders above five hundred dollars; compute it from our records.,sql,hard,challenging,sql-14
+sql-15-straightforward,Query the database for the customers who have never placed an order.,sql,easy,straightforward,sql-15
+sql-15-paraphrase,Pull the customers who have never placed an order from our tables.,sql,medium,paraphrase,sql-15
+sql-15-misleading_keywords,"Based on today's figures, what is the customers who have never placed an order?",sql,hard,misleading_keywords,sql-15
+sql-15-challenging,Leadership needs the exact figure for the customers who have never placed an order; compute it from our records.,sql,hard,challenging,sql-15
+sql-16-straightforward,Query the database for the revenue grouped by product category.,sql,easy,straightforward,sql-16
+sql-16-paraphrase,Pull the revenue grouped by product category from our tables.,sql,medium,paraphrase,sql-16
+sql-16-misleading_keywords,"Based on today's figures, what is the revenue grouped by product category?",sql,hard,misleading_keywords,sql-16
+sql-16-challenging,Leadership needs the exact figure for the revenue grouped by product category; compute it from our records.,sql,hard,challenging,sql-16
+sql-17-straightforward,Query the database for the number of new support tickets per day.,sql,easy,straightforward,sql-17
+sql-17-paraphrase,Pull the number of new support tickets per day from our tables.,sql,medium,paraphrase,sql-17
+sql-17-misleading_keywords,"Based on today's figures, what is the number of new support tickets per day?",sql,hard,misleading_keywords,sql-17
+sql-17-challenging,Leadership needs the exact figure for the number of new support tickets per day; compute it from our records.,sql,hard,challenging,sql-17
+sql-18-straightforward,Query the database for the total value of overdue invoices.,sql,easy,straightforward,sql-18
+sql-18-paraphrase,Pull the total value of overdue invoices from our tables.,sql,medium,paraphrase,sql-18
+sql-18-misleading_keywords,"Based on today's figures, what is the total value of overdue invoices?",sql,hard,misleading_keywords,sql-18
+sql-18-challenging,Leadership needs the exact figure for the total value of overdue invoices; compute it from our records.,sql,hard,challenging,sql-18
+sql-19-straightforward,Query the database for the products with stock below the reorder threshold.,sql,easy,straightforward,sql-19
+sql-19-paraphrase,Pull the products with stock below the reorder threshold from our tables.,sql,medium,paraphrase,sql-19
+sql-19-misleading_keywords,"Based on today's figures, what is the products with stock below the reorder threshold?",sql,hard,misleading_keywords,sql-19
+sql-19-challenging,Leadership needs the exact figure for the products with stock below the reorder threshold; compute it from our records.,sql,hard,challenging,sql-19
+sql-20-straightforward,Query the database for the number of users per country.,sql,easy,straightforward,sql-20
+sql-20-paraphrase,Pull the number of users per country from our tables.,sql,medium,paraphrase,sql-20
+sql-20-misleading_keywords,"Based on today's figures, what is the number of users per country?",sql,hard,misleading_keywords,sql-20
+sql-20-challenging,Leadership needs the exact figure for the number of users per country; compute it from our records.,sql,hard,challenging,sql-20
+sql-21-straightforward,Query the database for the count of cancelled orders this year.,sql,easy,straightforward,sql-21
+sql-21-paraphrase,Pull the count of cancelled orders this year from our tables.,sql,medium,paraphrase,sql-21
+sql-21-misleading_keywords,"Based on today's figures, what is the count of cancelled orders this year?",sql,hard,misleading_keywords,sql-21
+sql-21-challenging,Leadership needs the exact figure for the count of cancelled orders this year; compute it from our records.,sql,hard,challenging,sql-21
+sql-22-straightforward,Query the database for the gross margin for each product.,sql,easy,straightforward,sql-22
+sql-22-paraphrase,Pull the gross margin for each product from our tables.,sql,medium,paraphrase,sql-22
+sql-22-misleading_keywords,"Based on today's figures, what is the gross margin for each product?",sql,hard,misleading_keywords,sql-22
+sql-22-challenging,Leadership needs the exact figure for the gross margin for each product; compute it from our records.,sql,hard,challenging,sql-22
+sql-23-straightforward,Query the database for the repeat purchase rate by cohort.,sql,easy,straightforward,sql-23
+sql-23-paraphrase,Pull the repeat purchase rate by cohort from our tables.,sql,medium,paraphrase,sql-23
+sql-23-misleading_keywords,"Based on today's figures, what is the repeat purchase rate by cohort?",sql,hard,misleading_keywords,sql-23
+sql-23-challenging,Leadership needs the exact figure for the repeat purchase rate by cohort; compute it from our records.,sql,hard,challenging,sql-23
+sql-24-straightforward,Query the database for the number of shipments delayed beyond two days.,sql,easy,straightforward,sql-24
+sql-24-paraphrase,Pull the number of shipments delayed beyond two days from our tables.,sql,medium,paraphrase,sql-24
+sql-24-misleading_keywords,"Based on today's figures, what is the number of shipments delayed beyond two days?",sql,hard,misleading_keywords,sql-24
+sql-24-challenging,Leadership needs the exact figure for the number of shipments delayed beyond two days; compute it from our records.,sql,hard,challenging,sql-24
+search-00-straightforward,Search the web for the stock price of Tesla.,search,easy,straightforward,search-00
+search-00-paraphrase,Find current information online about the stock price of Tesla.,search,medium,paraphrase,search-00
+search-00-misleading_keywords,Tell me the up-to-date stock price of Tesla.,search,hard,misleading_keywords,search-00
+search-00-challenging,I need the most recent publicly available figures on the stock price of Tesla — can you look them up?,search,hard,challenging,search-00
+search-01-straightforward,Search the web for the exchange rate between the US dollar and the euro.,search,easy,straightforward,search-01
+search-01-paraphrase,Find current information online about the exchange rate between the US dollar and the euro.,search,medium,paraphrase,search-01
+search-01-misleading_keywords,Tell me the up-to-date exchange rate between the US dollar and the euro.,search,hard,misleading_keywords,search-01
+search-01-challenging,I need the most recent publicly available figures on the exchange rate between the US dollar and the euro — can you look them up?,search,hard,challenging,search-01
+search-02-straightforward,Search the web for the final score of last night's Lakers game.,search,easy,straightforward,search-02
+search-02-paraphrase,Find current information online about the final score of last night's Lakers game.,search,medium,paraphrase,search-02
+search-02-misleading_keywords,Tell me the up-to-date final score of last night's Lakers game.,search,hard,misleading_keywords,search-02
+search-02-challenging,I need the most recent publicly available figures on the final score of last night's Lakers game — can you look them up?,search,hard,challenging,search-02
+search-03-straightforward,Search the web for the population of Canada.,search,easy,straightforward,search-03
+search-03-paraphrase,Find current information online about the population of Canada.,search,medium,paraphrase,search-03
+search-03-misleading_keywords,Tell me the up-to-date population of Canada.,search,hard,misleading_keywords,search-03
+search-03-challenging,I need the most recent publicly available figures on the population of Canada — can you look them up?,search,hard,challenging,search-03
+search-04-straightforward,Search the web for the CEO of OpenAI.,search,easy,straightforward,search-04
+search-04-paraphrase,Find current information online about the CEO of OpenAI.,search,medium,paraphrase,search-04
+search-04-misleading_keywords,Tell me the up-to-date CEO of OpenAI.,search,hard,misleading_keywords,search-04
+search-04-challenging,I need the most recent publicly available figures on the CEO of OpenAI — can you look them up?,search,hard,challenging,search-04
+search-05-straightforward,Search the web for the release date of the next iPhone.,search,easy,straightforward,search-05
+search-05-paraphrase,Find current information online about the release date of the next iPhone.,search,medium,paraphrase,search-05
+search-05-misleading_keywords,Tell me the up-to-date release date of the next iPhone.,search,hard,misleading_keywords,search-05
+search-05-challenging,I need the most recent publicly available figures on the release date of the next iPhone — can you look them up?,search,hard,challenging,search-05
+search-06-straightforward,Search the web for the result of the most recent Formula 1 race.,search,easy,straightforward,search-06
+search-06-paraphrase,Find current information online about the result of the most recent Formula 1 race.,search,medium,paraphrase,search-06
+search-06-misleading_keywords,Tell me the up-to-date result of the most recent Formula 1 race.,search,hard,misleading_keywords,search-06
+search-06-challenging,I need the most recent publicly available figures on the result of the most recent Formula 1 race — can you look them up?,search,hard,challenging,search-06
+search-07-straightforward,Search the web for the opening hours of the Louvre.,search,easy,straightforward,search-07
+search-07-paraphrase,Find current information online about the opening hours of the Louvre.,search,medium,paraphrase,search-07
+search-07-misleading_keywords,Tell me the up-to-date opening hours of the Louvre.,search,hard,misleading_keywords,search-07
+search-07-challenging,I need the most recent publicly available figures on the opening hours of the Louvre — can you look them up?,search,hard,challenging,search-07
+search-08-straightforward,Search the web for the flight status of United flight 42.,search,easy,straightforward,search-08
+search-08-paraphrase,Find current information online about the flight status of United flight 42.,search,medium,paraphrase,search-08
+search-08-misleading_keywords,Tell me the up-to-date flight status of United flight 42.,search,hard,misleading_keywords,search-08
+search-08-challenging,I need the most recent publicly available figures on the flight status of United flight 42 — can you look them up?,search,hard,challenging,search-08
+search-09-straightforward,Search the web for the price of Bitcoin.,search,easy,straightforward,search-09
+search-09-paraphrase,Find current information online about the price of Bitcoin.,search,medium,paraphrase,search-09
+search-09-misleading_keywords,Tell me the up-to-date price of Bitcoin.,search,hard,misleading_keywords,search-09
+search-09-challenging,I need the most recent publicly available figures on the price of Bitcoin — can you look them up?,search,hard,challenging,search-09
+search-10-straightforward,Search the web for the winner of the most recent Eurovision contest.,search,easy,straightforward,search-10
+search-10-paraphrase,Find current information online about the winner of the most recent Eurovision contest.,search,medium,paraphrase,search-10
+search-10-misleading_keywords,Tell me the up-to-date winner of the most recent Eurovision contest.,search,hard,misleading_keywords,search-10
+search-10-challenging,I need the most recent publicly available figures on the winner of the most recent Eurovision contest — can you look them up?,search,hard,challenging,search-10
+search-11-straightforward,Search the web for the height of the tallest building in the world.,search,easy,straightforward,search-11
+search-11-paraphrase,Find current information online about the height of the tallest building in the world.,search,medium,paraphrase,search-11
+search-11-misleading_keywords,Tell me the up-to-date height of the tallest building in the world.,search,hard,misleading_keywords,search-11
+search-11-challenging,I need the most recent publicly available figures on the height of the tallest building in the world — can you look them up?,search,hard,challenging,search-11
+search-12-straightforward,Search the web for the schedule for the upcoming Olympics.,search,easy,straightforward,search-12
+search-12-paraphrase,Find current information online about the schedule for the upcoming Olympics.,search,medium,paraphrase,search-12
+search-12-misleading_keywords,Tell me the up-to-date schedule for the upcoming Olympics.,search,hard,misleading_keywords,search-12
+search-12-challenging,I need the most recent publicly available figures on the schedule for the upcoming Olympics — can you look them up?,search,hard,challenging,search-12
+search-13-straightforward,Search the web for the trending topics on social media right now.,search,easy,straightforward,search-13
+search-13-paraphrase,Find current information online about the trending topics on social media right now.,search,medium,paraphrase,search-13
+search-13-misleading_keywords,Tell me the up-to-date trending topics on social media right now.,search,hard,misleading_keywords,search-13
+search-13-challenging,I need the most recent publicly available figures on the trending topics on social media right now — can you look them up?,search,hard,challenging,search-13
+search-14-straightforward,Search the web for the gas price in California.,search,easy,straightforward,search-14
+search-14-paraphrase,Find current information online about the gas price in California.,search,medium,paraphrase,search-14
+search-14-misleading_keywords,Tell me the up-to-date gas price in California.,search,hard,misleading_keywords,search-14
+search-14-challenging,I need the most recent publicly available figures on the gas price in California — can you look them up?,search,hard,challenging,search-14
+search-15-straightforward,Search the web for the outcome of the recent US Senate vote.,search,easy,straightforward,search-15
+search-15-paraphrase,Find current information online about the outcome of the recent US Senate vote.,search,medium,paraphrase,search-15
+search-15-misleading_keywords,Tell me the up-to-date outcome of the recent US Senate vote.,search,hard,misleading_keywords,search-15
+search-15-challenging,I need the most recent publicly available figures on the outcome of the recent US Senate vote — can you look them up?,search,hard,challenging,search-15
+search-16-straightforward,Search the web for the box office earnings of the top movie this weekend.,search,easy,straightforward,search-16
+search-16-paraphrase,Find current information online about the box office earnings of the top movie this weekend.,search,medium,paraphrase,search-16
+search-16-misleading_keywords,Tell me the up-to-date box office earnings of the top movie this weekend.,search,hard,misleading_keywords,search-16
+search-16-challenging,I need the most recent publicly available figures on the box office earnings of the top movie this weekend — can you look them up?,search,hard,challenging,search-16
+search-17-straightforward,Search the web for the status of the SpaceX launch.,search,easy,straightforward,search-17
+search-17-paraphrase,Find current information online about the status of the SpaceX launch.,search,medium,paraphrase,search-17
+search-17-misleading_keywords,Tell me the up-to-date status of the SpaceX launch.,search,hard,misleading_keywords,search-17
+search-17-challenging,I need the most recent publicly available figures on the status of the SpaceX launch — can you look them up?,search,hard,challenging,search-17
+search-18-straightforward,Search the web for the ranking of the top tennis player.,search,easy,straightforward,search-18
+search-18-paraphrase,Find current information online about the ranking of the top tennis player.,search,medium,paraphrase,search-18
+search-18-misleading_keywords,Tell me the up-to-date ranking of the top tennis player.,search,hard,misleading_keywords,search-18
+search-18-challenging,I need the most recent publicly available figures on the ranking of the top tennis player — can you look them up?,search,hard,challenging,search-18
+search-19-straightforward,Search the web for the traffic conditions on the Golden Gate Bridge.,search,easy,straightforward,search-19
+search-19-paraphrase,Find current information online about the traffic conditions on the Golden Gate Bridge.,search,medium,paraphrase,search-19
+search-19-misleading_keywords,Tell me the up-to-date traffic conditions on the Golden Gate Bridge.,search,hard,misleading_keywords,search-19
+search-19-challenging,I need the most recent publicly available figures on the traffic conditions on the Golden Gate Bridge — can you look them up?,search,hard,challenging,search-19
+search-20-straightforward,Search the web for the availability of the PlayStation 5 in stores.,search,easy,straightforward,search-20
+search-20-paraphrase,Find current information online about the availability of the PlayStation 5 in stores.,search,medium,paraphrase,search-20
+search-20-misleading_keywords,Tell me the up-to-date availability of the PlayStation 5 in stores.,search,hard,misleading_keywords,search-20
+search-20-challenging,I need the most recent publicly available figures on the availability of the PlayStation 5 in stores — can you look them up?,search,hard,challenging,search-20
+search-21-straightforward,Search the web for the temperature in Tokyo right now.,search,easy,straightforward,search-21
+search-21-paraphrase,Find current information online about the temperature in Tokyo right now.,search,medium,paraphrase,search-21
+search-21-misleading_keywords,Tell me the up-to-date temperature in Tokyo right now.,search,hard,misleading_keywords,search-21
+search-21-challenging,I need the most recent publicly available figures on the temperature in Tokyo right now — can you look them up?,search,hard,challenging,search-21
+search-22-straightforward,Search the web for the value of the Nikkei index.,search,easy,straightforward,search-22
+search-22-paraphrase,Find current information online about the value of the Nikkei index.,search,medium,paraphrase,search-22
+search-22-misleading_keywords,Tell me the up-to-date value of the Nikkei index.,search,hard,misleading_keywords,search-22
+search-22-challenging,I need the most recent publicly available figures on the value of the Nikkei index — can you look them up?,search,hard,challenging,search-22
+search-23-straightforward,Search the web for the release schedule for an upcoming video game.,search,easy,straightforward,search-23
+search-23-paraphrase,Find current information online about the release schedule for an upcoming video game.,search,medium,paraphrase,search-23
+search-23-misleading_keywords,Tell me the up-to-date release schedule for an upcoming video game.,search,hard,misleading_keywords,search-23
+search-23-challenging,I need the most recent publicly available figures on the release schedule for an upcoming video game — can you look them up?,search,hard,challenging,search-23
+search-24-straightforward,Search the web for the recent earnings report of Apple.,search,easy,straightforward,search-24
+search-24-paraphrase,Find current information online about the recent earnings report of Apple.,search,medium,paraphrase,search-24
+search-24-misleading_keywords,Tell me the up-to-date recent earnings report of Apple.,search,hard,misleading_keywords,search-24
+search-24-challenging,I need the most recent publicly available figures on the recent earnings report of Apple — can you look them up?,search,hard,challenging,search-24

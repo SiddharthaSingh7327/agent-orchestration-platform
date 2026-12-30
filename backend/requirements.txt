@@ -10,3 +10,6 @@ httpx
 openai
 google-genai
 groq
+
+# Plotting for the evaluation framework (imported lazily; optional).
+matplotlib
