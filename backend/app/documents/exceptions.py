@@ -43,3 +43,7 @@ class DuplicateDocumentError(DocumentError):
 
 class DocumentIsolationError(DocumentError):
     """A chunk was offered for storage under a different document."""
+
+
+class StorageLimitError(DocumentError):
+    """Storing the document would exceed a total storage limit."""

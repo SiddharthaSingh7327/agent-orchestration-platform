@@ -7,8 +7,9 @@ and ``repr`` output and are never serialized into API responses.
 
 from functools import lru_cache
 from pathlib import Path
+from typing import Literal
 
-from pydantic import Field, SecretStr
+from pydantic import Field, SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 # Resolve ``.env`` by absolute path so it loads regardless of the current
@@ -85,6 +86,30 @@ class Settings(BaseSettings):
     document_max_chunks: int = Field(default=20_000, gt=0)
     document_chunk_size: int = Field(default=1000, gt=0)
     document_chunk_overlap: int = Field(default=200, ge=0)
+
+    # Total in-memory storage limits across all documents.
+    document_max_stored_documents: int = Field(default=100, gt=0)
+    document_max_stored_chars: int = Field(default=50_000_000, gt=0)
+    vector_store_max_vectors: int = Field(default=50_000, gt=0)
+
+    # Embeddings. The model loads lazily from the local cache unless downloads
+    # are explicitly allowed.
+    embedding_provider: Literal["sentence-transformers", "mock"] = (
+        "sentence-transformers"
+    )
+    embedding_model: str = "all-MiniLM-L6-v2"
+    embedding_batch_size: int = Field(default=32, gt=0)
+    embedding_device: str | None = None
+    embedding_allow_download: bool = False
+
+    # Retrieval defaults.
+    retrieval_top_k: int = Field(default=5, ge=1, le=50)
+    retrieval_min_score: float | None = Field(default=None, ge=-1.0, le=1.0)
+
+    @field_validator("retrieval_min_score", "embedding_device", mode="before")
+    @classmethod
+    def _blank_is_none(cls, value: object) -> object:
+        return None if isinstance(value, str) and not value.strip() else value
 
 
 def has_credential(secret: SecretStr | None) -> bool:

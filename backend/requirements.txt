@@ -17,3 +17,7 @@ matplotlib
 # Document ingestion: PDF text extraction and multipart file uploads.
 pymupdf
 python-multipart
+
+# Embeddings and vector search (sentence-transformers is imported lazily).
+numpy
+sentence-transformers>=3.0

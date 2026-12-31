@@ -79,3 +79,16 @@ def make_pdf(*pages: str, password: str | None = None) -> bytes:
                 user_pw=password,
             )
         return pdf.tobytes()
+
+
+@pytest.fixture(autouse=True)
+def _no_real_embedding_model(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Fail any test that tries to load or download a real embedding model."""
+    from app.embeddings.providers.sentence_transformer import (
+        SentenceTransformerProvider,
+    )
+
+    def _blocked(self: SentenceTransformerProvider) -> None:
+        pytest.fail("tests must not load a real embedding model")
+
+    monkeypatch.setattr(SentenceTransformerProvider, "_build_encoder", _blocked)

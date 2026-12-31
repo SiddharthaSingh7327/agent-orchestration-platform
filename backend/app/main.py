@@ -9,6 +9,7 @@ from fastapi import FastAPI
 
 from app.api.documents import UploadSizeLimitMiddleware
 from app.api.documents import router as documents_router
+from app.api.retrieval import router as retrieval_router
 from app.api.routes import router as api_router
 
 app = FastAPI(
@@ -20,6 +21,7 @@ app = FastAPI(
 
 app.include_router(api_router)
 app.include_router(documents_router)
+app.include_router(retrieval_router)
 app.add_middleware(UploadSizeLimitMiddleware)
 
 

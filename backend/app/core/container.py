@@ -15,11 +15,19 @@ from app.core.config import Settings, get_settings, has_credential
 from app.documents.chunking import ChunkingConfig
 from app.documents.repository import InMemoryDocumentRepository
 from app.documents.service import DocumentService, IngestionLimits
+from app.embeddings.base import BaseEmbeddingProvider
+from app.embeddings.providers.mock import (
+    MOCK_EMBEDDING_PROVIDER,
+    MockEmbeddingProvider,
+)
+from app.embeddings.providers.sentence_transformer import SentenceTransformerProvider
 from app.llm.providers.gemini_provider import GeminiProvider
 from app.llm.providers.groq_provider import GroqProvider
 from app.llm.providers.mock import MockLLMProvider
 from app.llm.providers.openai_provider import OpenAIProvider
 from app.llm.registry import LLMProviderRegistry
+from app.retrieval.service import RetrievalService
+from app.retrieval.vector_store import InMemoryVectorStore
 from app.services.orchestrator import Orchestrator
 from app.services.routing.factory import build_router
 
@@ -99,11 +107,37 @@ def get_orchestrator() -> Orchestrator:
     return build_orchestrator()
 
 
-def build_document_service(settings: Settings | None = None) -> DocumentService:
-    """Build a document service backed by a fresh in-memory repository."""
+def build_embedding_provider(
+    settings: Settings | None = None,
+) -> BaseEmbeddingProvider:
+    """Create the configured embedding provider. No model is loaded here."""
     settings = settings or get_settings()
+    if settings.embedding_provider == MOCK_EMBEDDING_PROVIDER:
+        return MockEmbeddingProvider(batch_size=settings.embedding_batch_size)
+    return SentenceTransformerProvider(
+        model=settings.embedding_model,
+        batch_size=settings.embedding_batch_size,
+        device=settings.embedding_device,
+        allow_download=settings.embedding_allow_download,
+    )
+
+
+def build_document_service(settings: Settings | None = None) -> DocumentService:
+    """Build a document service with fresh in-memory storage and retrieval."""
+    settings = settings or get_settings()
+    vector_store = InMemoryVectorStore(max_vectors=settings.vector_store_max_vectors)
     return DocumentService(
-        repository=InMemoryDocumentRepository(),
+        repository=InMemoryDocumentRepository(
+            max_documents=settings.document_max_stored_documents,
+            max_stored_chars=settings.document_max_stored_chars,
+            vector_store=vector_store,
+        ),
+        retrieval=RetrievalService(
+            provider=build_embedding_provider(settings),
+            store=vector_store,
+            top_k=settings.retrieval_top_k,
+            min_score=settings.retrieval_min_score,
+        ),
         chunking=ChunkingConfig(
             chunk_size=settings.document_chunk_size,
             chunk_overlap=settings.document_chunk_overlap,

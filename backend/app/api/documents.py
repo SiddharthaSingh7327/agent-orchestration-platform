@@ -9,10 +9,12 @@ from app.documents.exceptions import (
     DocumentError,
     DocumentNotFoundError,
     DocumentTooLargeError,
+    StorageLimitError,
     UnsupportedFileTypeError,
 )
 from app.documents.schemas import ChunkListResponse, Document, DocumentListResponse
 from app.documents.service import DocumentService
+from app.embeddings.exceptions import EmbeddingError, InvalidEmbeddingInputError
 
 router = APIRouter(prefix="/api/v1/documents", tags=["documents"])
 
@@ -20,12 +22,18 @@ router = APIRouter(prefix="/api/v1/documents", tags=["documents"])
 _MULTIPART_OVERHEAD_BYTES = 64 * 1024
 
 
-def _http_error(exc: DocumentError) -> HTTPException:
-    """Map a document error to HTTP. These messages are safe to expose."""
-    if isinstance(exc, UnsupportedFileTypeError):
+def to_http_error(exc: DocumentError | EmbeddingError) -> HTTPException:
+    """Map a document or embedding error to HTTP. Messages are safe to expose."""
+    if isinstance(exc, InvalidEmbeddingInputError):
+        code = 422
+    elif isinstance(exc, EmbeddingError):
+        code = 503
+    elif isinstance(exc, UnsupportedFileTypeError):
         code = 415
     elif isinstance(exc, DocumentTooLargeError):
         code = 413
+    elif isinstance(exc, StorageLimitError):
+        code = 507
     elif isinstance(exc, DocumentNotFoundError):
         code = 404
     else:
@@ -90,7 +98,7 @@ class UploadSizeLimitMiddleware:
 
 
 @router.post("", response_model=Document, status_code=201)
-def upload_document(
+async def upload_document(
     file: UploadFile = File(..., description="A .pdf or UTF-8 .txt file."),
     chunk_size: int | None = Form(
         default=None, description="Maximum chunk length in characters."
@@ -100,21 +108,21 @@ def upload_document(
     ),
     service: DocumentService = Depends(get_document_service),
 ) -> Document:
-    """Upload, extract, and chunk a document.
+    """Upload, extract, chunk, and index a document.
 
-    Declared as a sync endpoint so parsing runs in the worker thread pool.
+    Parsing and embedding run in worker threads, off the event loop.
     """
-    content = file.file.read(service.limits.max_upload_bytes + 1)
+    content = await file.read(service.limits.max_upload_bytes + 1)
     try:
-        return service.ingest(
+        return await service.aingest(
             filename=file.filename,
             content=content,
             content_type=file.content_type,
             chunk_size=chunk_size,
             chunk_overlap=chunk_overlap,
         )
-    except DocumentError as exc:
-        raise _http_error(exc) from None
+    except (DocumentError, EmbeddingError) as exc:
+        raise to_http_error(exc) from None
 
 
 @router.get("", response_model=DocumentListResponse)
@@ -134,7 +142,7 @@ def list_document_chunks(
     try:
         chunks = service.get_chunks(document_id)
     except DocumentError as exc:
-        raise _http_error(exc) from None
+        raise to_http_error(exc) from None
     return ChunkListResponse(document_id=document_id, chunks=chunks)
 
 
@@ -147,5 +155,5 @@ def delete_document(
     try:
         service.delete(document_id)
     except DocumentError as exc:
-        raise _http_error(exc) from None
+        raise to_http_error(exc) from None
     return Response(status_code=204)

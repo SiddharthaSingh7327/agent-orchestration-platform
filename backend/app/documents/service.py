@@ -1,7 +1,9 @@
 """Document ingestion service: validate, extract, chunk, and store."""
 
+import asyncio
 from dataclasses import dataclass
 from datetime import datetime, timezone
+from typing import TYPE_CHECKING
 from uuid import uuid4
 
 from app.documents.chunking import ChunkingConfig, split_text
@@ -14,6 +16,10 @@ from app.documents.extractors import (
 )
 from app.documents.repository import InMemoryDocumentRepository
 from app.documents.schemas import ChunkMetadata, Document, DocumentChunk, DocumentType
+
+if TYPE_CHECKING:
+    from app.retrieval.schemas import RetrievalRequest, RetrievalResponse
+    from app.retrieval.service import RetrievalService
 
 
 @dataclass(frozen=True)
@@ -34,8 +40,15 @@ class DocumentService:
         repository: InMemoryDocumentRepository,
         chunking: ChunkingConfig | None = None,
         limits: IngestionLimits | None = None,
+        retrieval: "RetrievalService | None" = None,
     ) -> None:
+        """Create the service.
+
+        With ``retrieval`` set, documents must be added through
+        :meth:`aingest`, and ``repository`` must share its vector store.
+        """
         self._repository = repository
+        self.retrieval = retrieval
         self.chunking = chunking or ChunkingConfig()
         self.limits = limits or IngestionLimits()
 
@@ -64,13 +77,60 @@ class DocumentService:
         chunk_size: int | None = None,
         chunk_overlap: int | None = None,
     ) -> Document:
-        """Validate and store one uploaded document.
-
-        Nothing is stored unless every step succeeds. Each PDF page is chunked
-        separately so that every chunk cites exactly one page.
+        """Validate and store one uploaded document without indexing it.
 
         Raises:
             DocumentError: If the upload or chunking settings are rejected.
+        """
+        document, chunks = self._prepare(
+            filename, content, content_type, chunk_size, chunk_overlap
+        )
+        self._repository.add(document, chunks)
+        return document
+
+    async def aingest(
+        self,
+        filename: str | None,
+        content: bytes,
+        content_type: str | None = None,
+        chunk_size: int | None = None,
+        chunk_overlap: int | None = None,
+    ) -> Document:
+        """Validate, embed, and store one document without blocking the loop.
+
+        All embeddings are computed first; the document and its vectors are
+        then committed together. Any failure leaves both stores unchanged.
+        """
+        document, chunks = await asyncio.to_thread(
+            self._prepare, filename, content, content_type, chunk_size, chunk_overlap
+        )
+        vectors = None
+        if self.retrieval is not None:
+            self._repository.check_capacity(chunks)
+            vectors = await self.retrieval.prepare(document.id, chunks)
+        self._repository.add(document, chunks, vectors)
+        return document
+
+    async def search(self, request: "RetrievalRequest") -> "RetrievalResponse":
+        """Run semantic retrieval, rejecting unknown document IDs."""
+        if self.retrieval is None:
+            raise RuntimeError("retrieval is not configured")
+        for document_id in request.document_ids or ():
+            self._repository.get(document_id)
+        return await self.retrieval.search(request)
+
+    def _prepare(
+        self,
+        filename: str | None,
+        content: bytes,
+        content_type: str | None,
+        chunk_size: int | None,
+        chunk_overlap: int | None,
+    ) -> tuple[Document, list[DocumentChunk]]:
+        """Validate, extract, and chunk an upload without storing it.
+
+        Each PDF page is chunked separately so that every chunk cites exactly
+        one page.
         """
         safe_name = sanitize_filename(filename)
         file_type = detect_document_type(safe_name, content_type)
@@ -127,8 +187,7 @@ class DocumentService:
             chunk_overlap=chunking.chunk_overlap,
             created_at=datetime.now(timezone.utc),
         )
-        self._repository.add(document, chunks)
-        return document
+        return document, chunks
 
     def list_documents(self) -> list[Document]:
         """Return all stored documents."""
@@ -139,5 +198,5 @@ class DocumentService:
         return self._repository.get_chunks(document_id)
 
     def delete(self, document_id: str) -> None:
-        """Delete one document and its chunks."""
+        """Delete one document with its chunks and vectors."""
         self._repository.delete(document_id)
