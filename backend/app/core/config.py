@@ -8,7 +8,7 @@ and ``repr`` output and are never serialized into API responses.
 from functools import lru_cache
 from pathlib import Path
 
-from pydantic import SecretStr
+from pydantic import Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 # Resolve ``.env`` by absolute path so it loads regardless of the current
@@ -75,6 +75,16 @@ class Settings(BaseSettings):
     llm_fallback_max_attempts_per_provider: int = 1
     llm_fallback_backoff_base_seconds: float = 0.2
     llm_fallback_overall_timeout_seconds: float = 30.0
+
+    # Document ingestion. Chunk size and overlap are measured in characters.
+    # Overlap < size is checked by ChunkingConfig: a model-level validator here
+    # would echo raw input values, including API keys, in its error message.
+    document_max_upload_bytes: int = Field(default=10 * 1024 * 1024, gt=0)
+    document_max_pages: int = Field(default=500, gt=0)
+    document_max_text_chars: int = Field(default=10_000_000, gt=0)
+    document_max_chunks: int = Field(default=20_000, gt=0)
+    document_chunk_size: int = Field(default=1000, gt=0)
+    document_chunk_overlap: int = Field(default=200, ge=0)
 
 
 def has_credential(secret: SecretStr | None) -> bool:

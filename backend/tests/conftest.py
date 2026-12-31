@@ -61,3 +61,21 @@ class ScriptedLLMProvider(BaseLLMProvider):
 def anyio_backend() -> str:
     """Run anyio-marked async tests on the asyncio backend only."""
     return "asyncio"
+
+
+def make_pdf(*pages: str, password: str | None = None) -> bytes:
+    """Build a synthetic in-memory PDF; an empty string yields a blank page."""
+    import pymupdf
+
+    with pymupdf.open() as pdf:
+        for text in pages:
+            page = pdf.new_page()
+            if text:
+                page.insert_textbox(pymupdf.Rect(50, 50, 550, 800), text)
+        if password:
+            return pdf.tobytes(
+                encryption=pymupdf.PDF_ENCRYPT_AES_256,
+                owner_pw=password,
+                user_pw=password,
+            )
+        return pdf.tobytes()

@@ -12,6 +12,9 @@ from app.agents.registry import AgentRegistry
 from app.agents.search_agent import SearchAgent
 from app.agents.sql_agent import SQLAgent
 from app.core.config import Settings, get_settings, has_credential
+from app.documents.chunking import ChunkingConfig
+from app.documents.repository import InMemoryDocumentRepository
+from app.documents.service import DocumentService, IngestionLimits
 from app.llm.providers.gemini_provider import GeminiProvider
 from app.llm.providers.groq_provider import GroqProvider
 from app.llm.providers.mock import MockLLMProvider
@@ -94,3 +97,27 @@ def build_orchestrator(settings: Settings | None = None) -> Orchestrator:
 def get_orchestrator() -> Orchestrator:
     """Return the process-wide orchestrator singleton."""
     return build_orchestrator()
+
+
+def build_document_service(settings: Settings | None = None) -> DocumentService:
+    """Build a document service backed by a fresh in-memory repository."""
+    settings = settings or get_settings()
+    return DocumentService(
+        repository=InMemoryDocumentRepository(),
+        chunking=ChunkingConfig(
+            chunk_size=settings.document_chunk_size,
+            chunk_overlap=settings.document_chunk_overlap,
+        ),
+        limits=IngestionLimits(
+            max_upload_bytes=settings.document_max_upload_bytes,
+            max_pages=settings.document_max_pages,
+            max_text_chars=settings.document_max_text_chars,
+            max_chunks=settings.document_max_chunks,
+        ),
+    )
+
+
+@lru_cache(maxsize=1)
+def get_document_service() -> DocumentService:
+    """Return the process-wide document service singleton."""
+    return build_document_service()

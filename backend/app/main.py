@@ -7,6 +7,8 @@ routers (agents, evaluation, etc.) will be wired in here as the platform grows.
 
 from fastapi import FastAPI
 
+from app.api.documents import UploadSizeLimitMiddleware
+from app.api.documents import router as documents_router
 from app.api.routes import router as api_router
 
 app = FastAPI(
@@ -17,6 +19,8 @@ app = FastAPI(
 )
 
 app.include_router(api_router)
+app.include_router(documents_router)
+app.add_middleware(UploadSizeLimitMiddleware)
 
 
 @app.get("/health", tags=["health"])

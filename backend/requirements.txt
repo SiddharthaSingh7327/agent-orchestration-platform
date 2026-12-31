@@ -13,3 +13,7 @@ groq
 
 # Plotting for the evaluation framework (imported lazily; optional).
 matplotlib
+
+# Document ingestion: PDF text extraction and multipart file uploads.
+pymupdf
+python-multipart
