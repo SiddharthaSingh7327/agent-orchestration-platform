@@ -1,6 +1,6 @@
 """Schemas for benchmark configuration, per-query results, and metrics."""
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 
 class QueryResult(BaseModel):
@@ -11,6 +11,10 @@ class QueryResult(BaseModel):
     predicted: str | None
     correct: bool
     error: bool
+    # Sanitized failure category when ``error`` is True (e.g. ``rate_limit``,
+    # ``timeout``, ``invalid_classification``); ``None`` on success. Never
+    # contains upstream text or credentials.
+    error_category: str | None = None
     difficulty: str
     category: str
     strategy: str
@@ -29,12 +33,21 @@ class BenchmarkConfig(BaseModel):
 
     strategy: str
     provider: str | None
+    # ``model`` is the requested override (may be None); ``resolved_model`` is
+    # the actual model the provider will use after applying its default.
     model: str | None
+    resolved_model: str | None = None
     dataset_version: str
     split: str
     sample_size: int
     seed: int
     live: bool
+    # Inference / execution settings actually used for the run.
+    temperature: float | None = None
+    max_tokens: int | None = None
+    # Groq GPT-OSS reasoning effort actually requested; None when not applicable.
+    reasoning_effort: str | None = None
+    request_delay_seconds: float = 0.0
     timestamp: str
 
 
@@ -57,13 +70,24 @@ class BenchmarkMetrics(BaseModel):
     macro_f1: float
     per_class: dict[str, ClassMetrics]
     confusion_matrix: dict[str, dict[str, int]]
+    # Latency over ALL attempts (includes fast-failing/rate-limited requests).
     latency_ms_mean: float
     latency_ms_median: float
     latency_ms_p95: float
+    # Latency over SUCCESSFUL requests only (clean signal of model latency).
+    latency_ms_mean_successful: float = 0.0
+    latency_ms_median_successful: float = 0.0
+    latency_ms_p95_successful: float = 0.0
     total_input_tokens: int | None
     total_output_tokens: int | None
     total_tokens: int | None
+    # Token totals are summed only over results that reported usage. When some
+    # results lack token data (errors or providers that omit usage), the totals
+    # are partial — ``token_totals_complete`` flags this explicitly.
+    token_totals_complete: bool = True
+    results_with_tokens: int = 0
     total_cost_usd: float | None
+    error_rate_by_category: dict[str, int] = Field(default_factory=dict)
     keyword_fallback_rate: float
     cross_provider_fallback_rate: float | None
 

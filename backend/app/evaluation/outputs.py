@@ -12,6 +12,7 @@ _CSV_FIELDS = [
     "predicted",
     "correct",
     "error",
+    "error_category",
     "difficulty",
     "category",
     "strategy",

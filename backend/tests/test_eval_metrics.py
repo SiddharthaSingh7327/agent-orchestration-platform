@@ -98,3 +98,39 @@ def test_percentile_helper() -> None:
     assert _percentile([], 0.95) == 0.0
     assert _percentile([5.0], 0.95) == 5.0
     assert _percentile([0.0, 10.0], 0.5) == 5.0
+
+
+def test_latency_reported_for_successes_and_all_attempts() -> None:
+    results = [
+        _result("rag", "rag", latency=1000.0),
+        _result("sql", "sql", latency=2000.0),
+        _result("search", None, latency=50.0),  # fast failure
+    ]
+    m = compute_metrics(results)
+    assert m.latency_ms_mean == round((1000.0 + 2000.0 + 50.0) / 3, 3)
+    assert m.latency_ms_mean_successful == 1500.0
+    assert m.latency_ms_median_successful == 1500.0
+
+
+def test_token_totals_flagged_partial_when_some_missing() -> None:
+    results = [
+        _result("rag", "rag", tokens=10),
+        _result("sql", None),  # error: no tokens
+    ]
+    m = compute_metrics(results)
+    assert m.total_tokens == 10
+    assert m.results_with_tokens == 1
+    assert m.token_totals_complete is False
+
+
+def test_error_categories_are_counted() -> None:
+    failed = _result("rag", None)
+    failed = failed.model_copy(update={"error_category": "rate_limit"})
+    invalid = _result("sql", None)
+    invalid = invalid.model_copy(update={"error_category": "invalid_classification"})
+    ok = _result("search", "search")
+    m = compute_metrics([failed, invalid, ok])
+    assert m.error_rate_by_category == {
+        "invalid_classification": 1,
+        "rate_limit": 1,
+    }

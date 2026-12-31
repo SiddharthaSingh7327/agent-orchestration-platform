@@ -92,7 +92,81 @@ def test_cli_keyword_offline(tmp_path: Path) -> None:
             str(tmp_path),
         ]
     )
+    assert report is not None
     assert report.config.live is False
     assert report.metrics.total == 12
+    expected = {r.expected for r in report.results}
+    assert expected == {"rag", "sql", "search"}
     assert (tmp_path / "keyword_dev" / "results.csv").exists()
     assert (tmp_path / "keyword_dev" / "metrics.json").exists()
+
+
+def test_cli_dry_run_reports_balanced_sample(capsys, tmp_path: Path) -> None:
+    result = main(
+        [
+            "--strategy",
+            "llm",
+            "--provider",
+            "gemini",
+            "--split",
+            "dev",
+            "--sample-size",
+            "30",
+            "--dry-run",
+            "--output-dir",
+            str(tmp_path),
+        ]
+    )
+    out = capsys.readouterr().out
+    assert result is None
+    assert "NO API calls" in out
+    assert "rag     10" in out
+    assert "sql     10" in out
+    assert "search  10" in out
+    assert list(tmp_path.iterdir()) == []
+
+
+def test_cli_strategies_share_identical_query_ids(tmp_path: Path) -> None:
+    common = [
+        "--split",
+        "dev",
+        "--sample-size",
+        "30",
+        "--seed",
+        "42",
+        "--output-dir",
+        str(tmp_path),
+    ]
+    keyword = main(["--strategy", "keyword", "--run-name", "kw", *common])
+    llm = main(["--strategy", "llm", "--run-name", "llm", *common])
+    hybrid = main(["--strategy", "hybrid", "--run-name", "hy", *common])
+    assert keyword is not None and llm is not None and hybrid is not None
+    ids = [r.query_id for r in keyword.results]
+    assert ids == [r.query_id for r in llm.results]
+    assert ids == [r.query_id for r in hybrid.results]
+    assert len(ids) == 30
+
+
+def test_cli_records_resolved_model_and_settings(tmp_path: Path) -> None:
+    report = main(
+        [
+            "--strategy",
+            "llm",
+            "--split",
+            "dev",
+            "--sample-size",
+            "3",
+            "--output-dir",
+            str(tmp_path),
+        ]
+    )
+    assert report is not None
+    # Offline LLM uses the mock provider; resolved model is recorded.
+    assert report.config.provider == "mock"
+    assert report.config.resolved_model == "mock-1"
+    assert report.config.temperature == 0.0
+    assert report.config.max_tokens == 512
+    payload = json.loads((tmp_path / "llm_dev" / "metrics.json").read_text())
+    assert payload["config"]["resolved_model"] == "mock-1"
+    csv_header = (tmp_path / "llm_dev" / "results.csv").read_text().splitlines()[0]
+    assert "error_category" in csv_header

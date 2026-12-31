@@ -15,7 +15,8 @@ from app.llm.providers._utils import unwrap_key
 from app.llm.schemas import LLMRequest, LLMResponse
 
 GEMINI_PROVIDER = "gemini"
-GEMINI_DEFAULT_MODEL = "gemini-1.5-flash"
+# Current GA model (gemini-1.5-flash was retired on 2025-09-29).
+GEMINI_DEFAULT_MODEL = "gemini-3.5-flash-lite"
 
 
 class GeminiProvider(BaseLLMProvider):
@@ -82,6 +83,19 @@ class GeminiProvider(BaseLLMProvider):
             getattr(usage, "candidates_token_count", None) if usage else None
         )
         total_tokens = getattr(usage, "total_token_count", None) if usage else None
+        # Gemini "thinking" models report thought tokens separately (counted
+        # against the output budget), analogous to reasoning tokens elsewhere.
+        reasoning_tokens = (
+            getattr(usage, "thoughts_token_count", None) if usage else None
+        )
+
+        # finish_reason lives on the first candidate; normalize to a plain string.
+        finish_reason: str | None = None
+        candidates = getattr(response, "candidates", None) or []
+        if candidates:
+            raw_finish = getattr(candidates[0], "finish_reason", None)
+            if raw_finish is not None:
+                finish_reason = getattr(raw_finish, "name", None) or str(raw_finish)
 
         return LLMResponse(
             text=text,
@@ -92,4 +106,6 @@ class GeminiProvider(BaseLLMProvider):
             total_tokens=total_tokens,
             latency_ms=round(latency_ms, 3),
             cost_usd=None,
+            finish_reason=finish_reason,
+            reasoning_tokens=reasoning_tokens,
         )

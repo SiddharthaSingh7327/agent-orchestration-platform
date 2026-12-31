@@ -59,6 +59,12 @@ class LLMResponse(BaseModel):
         total_tokens: Total token count, or ``None`` if unavailable.
         latency_ms: Wall-clock generation time in milliseconds.
         cost_usd: Estimated cost in USD, or ``None`` if unavailable.
+        finish_reason: Why generation stopped (e.g. ``stop`` or ``length``), or
+            ``None`` if the provider does not report it. ``length`` signals the
+            output was truncated by the token budget.
+        reasoning_tokens: Completion tokens spent on hidden reasoning by a
+            reasoning model, or ``None`` if unavailable. Useful for diagnosing
+            empty/truncated content on models like Groq's GPT-OSS.
     """
 
     text: str
@@ -69,3 +75,5 @@ class LLMResponse(BaseModel):
     total_tokens: int | None = None
     latency_ms: float
     cost_usd: float | None = None
+    finish_reason: str | None = None
+    reasoning_tokens: int | None = None

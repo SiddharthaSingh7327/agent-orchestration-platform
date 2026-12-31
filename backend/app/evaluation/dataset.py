@@ -253,6 +253,54 @@ def split_dataset(
     return {"dev": dev, "test": test}
 
 
+def stratified_sample(
+    records: list[QueryRecord],
+    sample_size: int,
+    seed: int = 42,
+) -> list[QueryRecord]:
+    """Return a reproducible, class-balanced subsample of ``records``.
+
+    Selection is stratified by the expected agent, so a size-30 sample yields
+    10 ``rag`` / 10 ``sql`` / 10 ``search`` (any remainder is distributed
+    deterministically to the alphabetically-first classes). The result depends
+    only on ``(records, sample_size, seed)`` — never on the routing strategy —
+    so every strategy sees identical query IDs for the same split/size/seed.
+
+    ``sample_size`` of 0 (or >= the number of records) returns the full input.
+    Records are returned sorted by id.
+    """
+    if sample_size <= 0 or sample_size >= len(records):
+        return sorted(records, key=lambda r: r.id)
+
+    by_class: dict[str, list[QueryRecord]] = {}
+    for record in records:
+        by_class.setdefault(record.expected, []).append(record)
+
+    classes = sorted(by_class)
+    base, remainder = divmod(sample_size, len(classes))
+    quotas = {cls: base for cls in classes}
+    for cls in classes[:remainder]:
+        quotas[cls] += 1
+
+    rng = random.Random(seed)
+    selected: list[QueryRecord] = []
+    for cls in classes:
+        pool = sorted(by_class[cls], key=lambda r: r.id)
+        rng.shuffle(pool)
+        selected.extend(pool[: quotas[cls]])
+
+    selected.sort(key=lambda r: r.id)
+    return selected
+
+
+def sample_distribution(records: list[QueryRecord]) -> dict[str, int]:
+    """Count records per expected agent (used by the dry-run display)."""
+    counts: dict[str, int] = {agent: 0 for agent in sorted({r.expected for r in records})}
+    for record in records:
+        counts[record.expected] += 1
+    return counts
+
+
 def load_split(name: str, seed: int = 42) -> list[QueryRecord]:
     """Load a named split: ``dev``, ``test``, or ``all``."""
     if name == "all":

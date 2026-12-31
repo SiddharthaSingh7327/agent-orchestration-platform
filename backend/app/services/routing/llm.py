@@ -17,7 +17,7 @@ import time
 
 from app.llm.base import BaseLLMProvider
 from app.llm.exceptions import ProviderError
-from app.llm.schemas import LLMRequest
+from app.llm.schemas import LLMRequest, LLMResponse
 from app.services.router import RAG_AGENT, SEARCH_AGENT, SQL_AGENT
 from app.services.routing.base import BaseRouter
 from app.services.routing.exceptions import InvalidClassificationError, RoutingError
@@ -25,6 +25,16 @@ from app.services.routing.schemas import RoutingDecision, RoutingStrategy
 
 #: The only agent names an LLM router may ever return.
 ALLOWED_AGENTS: frozenset[str] = frozenset({RAG_AGENT, SQL_AGENT, SEARCH_AGENT})
+
+#: Completion-token budget for a classification call. It must be large enough to
+#: cover a reasoning model's hidden reasoning tokens PLUS the one-word answer:
+#: reasoning models (e.g. Groq GPT-OSS) spend completion tokens on reasoning
+#: first, so too small a budget leaves empty content (finish_reason="length").
+#: Non-reasoning models stop after the single word, so this is only a ceiling.
+ROUTING_MAX_TOKENS = 512
+
+#: Deterministic classification: temperature 0 for reproducible routing.
+ROUTING_TEMPERATURE = 0.0
 
 CLASSIFIER_SYSTEM_PROMPT = (
     "You are a routing classifier for an AI agent platform. Your only job is to "
@@ -59,15 +69,22 @@ class LLMRouter(BaseRouter):
 
     strategy = RoutingStrategy.LLM
 
-    def __init__(self, provider: BaseLLMProvider, model: str | None = None) -> None:
+    def __init__(
+        self,
+        provider: BaseLLMProvider,
+        model: str | None = None,
+        max_tokens: int = ROUTING_MAX_TOKENS,
+    ) -> None:
         """Create an LLM router.
 
         Args:
             provider: The LLM provider used for classification.
             model: Optional model override; defaults to the provider's model.
+            max_tokens: Completion-token budget for the classification call.
         """
         self._provider = provider
         self._model = model
+        self._max_tokens = max_tokens
 
     @staticmethod
     def _build_user_prompt(query: str) -> str:
@@ -79,6 +96,34 @@ class LLMRouter(BaseRouter):
             "</user_request>"
         )
 
+    def build_classification_request(self, query: str) -> LLMRequest:
+        """Build the exact request used to classify ``query``.
+
+        Exposed so diagnostics can issue the identical classification call and
+        inspect the raw response without duplicating the prompt or parameters.
+        """
+        return LLMRequest(
+            prompt=self._build_user_prompt(query),
+            system_prompt=CLASSIFIER_SYSTEM_PROMPT,
+            model=self._model,
+            temperature=ROUTING_TEMPERATURE,
+            max_tokens=self._max_tokens,
+        )
+
+    async def classify_raw(self, query: str) -> LLMResponse:
+        """Issue one classification call and return the raw provider response.
+
+        Raises:
+            RoutingError: On provider errors/timeouts (sanitized).
+        """
+        try:
+            return await self._provider.generate(
+                self.build_classification_request(query)
+            )
+        except ProviderError as exc:
+            # Sanitized: no upstream text is included in the message.
+            raise RoutingError("llm routing provider call failed") from exc
+
     async def decide(self, query: str) -> RoutingDecision:
         """Classify the query via the LLM and return a routing decision.
 
@@ -86,19 +131,7 @@ class LLMRouter(BaseRouter):
             RoutingError: On provider errors/timeouts or invalid classification.
         """
         start = time.perf_counter()
-        request = LLMRequest(
-            prompt=self._build_user_prompt(query),
-            system_prompt=CLASSIFIER_SYSTEM_PROMPT,
-            model=self._model,
-            temperature=0.0,
-            max_tokens=8,
-        )
-
-        try:
-            response = await self._provider.generate(request)
-        except ProviderError as exc:
-            # Sanitized: no upstream text is included in the message.
-            raise RoutingError("llm routing provider call failed") from exc
+        response = await self.classify_raw(query)
 
         agent = _parse_agent(response.text)  # raises on invalid output
         latency_ms = (time.perf_counter() - start) * 1000

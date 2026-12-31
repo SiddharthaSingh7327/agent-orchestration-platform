@@ -5,8 +5,9 @@ from datetime import datetime, timezone
 import pytest
 
 from app.evaluation.benchmark import run_benchmark
-from app.evaluation.dataset import DATASET_VERSION, load_split
+from app.evaluation.dataset import DATASET_VERSION, load_split, stratified_sample
 from app.evaluation.schemas import BenchmarkConfig
+from app.llm.exceptions import ProviderRateLimitError
 from app.services.router import KeywordRouter
 from app.services.routing.llm import LLMRouter
 from tests.conftest import ScriptedLLMProvider
@@ -63,3 +64,38 @@ async def test_benchmark_records_classification_errors() -> None:
     assert report.metrics.error_rate == 1.0
     assert report.metrics.accuracy == 0.0
     assert all(r.error and r.predicted is None for r in report.results)
+    assert all(r.error_category == "invalid_classification" for r in report.results)
+    assert report.metrics.error_rate_by_category == {"invalid_classification": 8}
+
+
+@pytest.mark.anyio
+async def test_benchmark_records_rate_limit_category() -> None:
+    router = LLMRouter(
+        provider=ScriptedLLMProvider(
+            error=ProviderRateLimitError("the 'gemini' provider is rate limited")
+        )
+    )
+    records = stratified_sample(load_split("dev"), 6, seed=42)
+    report = await run_benchmark(router, records, _config("llm", 6))
+
+    assert report.metrics.error_rate == 1.0
+    assert all(r.error_category == "rate_limit" for r in report.results)
+    assert report.metrics.error_rate_by_category == {"rate_limit": 6}
+    # Failures have no token usage, so totals are incomplete / absent.
+    assert report.metrics.token_totals_complete is False
+
+
+@pytest.mark.anyio
+async def test_request_pacing_sleeps_between_queries(monkeypatch) -> None:
+    sleeps: list[float] = []
+
+    async def _fake_sleep(seconds: float) -> None:
+        sleeps.append(seconds)
+
+    monkeypatch.setattr("app.evaluation.benchmark.asyncio.sleep", _fake_sleep)
+    records = load_split("dev")[:4]
+    await run_benchmark(
+        KeywordRouter(), records, _config("keyword", 4), request_delay=0.25
+    )
+    # One wait between requests; never before the first, and no retries.
+    assert sleeps == [0.25, 0.25, 0.25]

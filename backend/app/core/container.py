@@ -11,7 +11,7 @@ from app.agents.rag_agent import RAGAgent
 from app.agents.registry import AgentRegistry
 from app.agents.search_agent import SearchAgent
 from app.agents.sql_agent import SQLAgent
-from app.core.config import Settings, get_settings
+from app.core.config import Settings, get_settings, has_credential
 from app.llm.providers.gemini_provider import GeminiProvider
 from app.llm.providers.groq_provider import GroqProvider
 from app.llm.providers.mock import MockLLMProvider
@@ -41,7 +41,10 @@ def build_llm_registry(settings: Settings | None = None) -> LLMProviderRegistry:
     registry = LLMProviderRegistry()
     registry.register(MockLLMProvider())
 
-    if settings.openai_api_key:
+    # A provider is registered only when its key is present AND non-empty, so a
+    # blank value in .env does not create a half-configured provider. This uses
+    # the same check as the credential diagnostic to keep the two consistent.
+    if has_credential(settings.openai_api_key):
         registry.register(
             OpenAIProvider(
                 api_key=settings.openai_api_key,
@@ -49,7 +52,7 @@ def build_llm_registry(settings: Settings | None = None) -> LLMProviderRegistry:
                 timeout=settings.llm_timeout_seconds,
             )
         )
-    if settings.gemini_api_key:
+    if has_credential(settings.gemini_api_key):
         registry.register(
             GeminiProvider(
                 api_key=settings.gemini_api_key,
@@ -57,7 +60,7 @@ def build_llm_registry(settings: Settings | None = None) -> LLMProviderRegistry:
                 timeout=settings.llm_timeout_seconds,
             )
         )
-    if settings.groq_api_key:
+    if has_credential(settings.groq_api_key):
         registry.register(
             GroqProvider(
                 api_key=settings.groq_api_key,

@@ -35,3 +35,13 @@ def test_configured_model_is_applied() -> None:
         _settings(openai_api_key="a", openai_model="custom-openai-model")
     )
     assert registry.get("openai").default_model == "custom-openai-model"
+
+
+def test_empty_and_whitespace_keys_are_not_registered() -> None:
+    # Regression: a present-but-blank key (e.g. ``GROQ_API_KEY=`` in .env) must
+    # NOT register a provider. Previously an empty key slipped past detection and
+    # produced a confusing "provider is not registered" error downstream.
+    registry = build_llm_registry(
+        _settings(openai_api_key="", groq_api_key="   ", gemini_api_key="valid")
+    )
+    assert registry.list_providers() == ["gemini", "mock"]

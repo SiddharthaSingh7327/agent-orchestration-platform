@@ -6,9 +6,20 @@ and ``repr`` output and are never serialized into API responses.
 """
 
 from functools import lru_cache
+from pathlib import Path
 
 from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+# Resolve ``.env`` by absolute path so it loads regardless of the current
+# working directory (the backend is typically run from ``backend/`` while the
+# ``.env`` lives at the repository root, next to ``.env.example``).
+_CORE_DIR = Path(__file__).resolve().parent  # backend/app/core
+_BACKEND_DIR = _CORE_DIR.parents[1]  # backend
+_REPO_ROOT = _CORE_DIR.parents[2]  # repository root
+
+# A backend-local .env (if present) overrides the repo-root one.
+_ENV_FILES = (str(_REPO_ROOT / ".env"), str(_BACKEND_DIR / ".env"))
 
 
 class Settings(BaseSettings):
@@ -24,7 +35,7 @@ class Settings(BaseSettings):
     """
 
     model_config = SettingsConfigDict(
-        env_file=".env",
+        env_file=_ENV_FILES,
         env_file_encoding="utf-8",
         case_sensitive=False,
         extra="ignore",
@@ -41,9 +52,11 @@ class Settings(BaseSettings):
     default_max_tokens: int = 512
 
     # Per-provider default model names (override via *_MODEL env vars).
+    # Verified against current provider docs (Dec 2026): the former defaults
+    # gemini-1.5-flash and llama-3.1-8b-instant have been retired upstream.
     openai_model: str = "gpt-4o-mini"
-    gemini_model: str = "gemini-1.5-flash"
-    groq_model: str = "llama-3.1-8b-instant"
+    gemini_model: str = "gemini-3.5-flash-lite"
+    groq_model: str = "openai/gpt-oss-20b"
 
     # Request timeout (seconds) applied to real provider SDK calls.
     llm_timeout_seconds: float = 30.0
@@ -62,6 +75,18 @@ class Settings(BaseSettings):
     llm_fallback_max_attempts_per_provider: int = 1
     llm_fallback_backoff_base_seconds: float = 0.2
     llm_fallback_overall_timeout_seconds: float = 30.0
+
+
+def has_credential(secret: SecretStr | None) -> bool:
+    """Return whether an API-key secret is actually usable.
+
+    A key counts as configured only when it is present **and** non-empty after
+    stripping surrounding whitespace. A blank value (e.g. ``GROQ_API_KEY=`` in
+    ``.env``) is *not* configured, even though it parses to a non-``None``
+    :class:`~pydantic.SecretStr`. The secret value itself is never logged or
+    returned — only this boolean.
+    """
+    return secret is not None and bool(secret.get_secret_value().strip())
 
 
 @lru_cache(maxsize=1)

@@ -5,7 +5,9 @@ from app.evaluation.dataset import (
     DIFFICULTIES,
     build_dataset,
     load_split,
+    sample_distribution,
     split_dataset,
+    stratified_sample,
 )
 
 
@@ -70,3 +72,41 @@ def test_split_is_stratified_per_agent() -> None:
 
 def test_load_split_all_returns_everything() -> None:
     assert len(load_split("all")) == 300
+
+
+def test_stratified_sample_30_is_balanced() -> None:
+    sample = stratified_sample(load_split("dev"), 30, seed=42)
+    dist = sample_distribution(sample)
+    assert len(sample) == 30
+    assert dist == {"rag": 10, "search": 10, "sql": 10}
+
+
+def test_stratified_sample_is_reproducible() -> None:
+    records = load_split("dev")
+    first = stratified_sample(records, 30, seed=42)
+    second = stratified_sample(records, 30, seed=42)
+    assert [r.id for r in first] == [r.id for r in second]
+
+
+def test_stratified_sample_differs_with_seed() -> None:
+    records = load_split("dev")
+    a = [r.id for r in stratified_sample(records, 30, seed=42)]
+    b = [r.id for r in stratified_sample(records, 30, seed=7)]
+    assert a != b
+
+
+def test_prefix_slice_is_not_stratified() -> None:
+    # Documents the original bug: sorting by id then taking [:30] yields only RAG.
+    biased = load_split("dev")[:30]
+    assert {r.expected for r in biased} == {"rag"}
+
+
+def test_full_split_and_held_out_are_unchanged() -> None:
+    splits = split_dataset(seed=42)
+    assert len(splits["dev"]) == 240
+    assert len(splits["test"]) == 60
+    # sample_size 0 returns the full split, still stratified overall.
+    full = stratified_sample(splits["dev"], 0, seed=42)
+    assert [r.id for r in full] == [r.id for r in splits["dev"]]
+    dist = sample_distribution(splits["test"])
+    assert dist == {"rag": 20, "search": 20, "sql": 20}

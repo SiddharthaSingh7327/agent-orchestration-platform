@@ -98,12 +98,27 @@ def failure_category(exc: Exception) -> str:
     return "error"
 
 
+def _http_status(exc: Exception) -> int | None:
+    """Return an HTTP status code from an SDK exception, if present.
+
+    Inspects only integer status attributes (``status_code``, ``code``). Never
+    reads or returns upstream response bodies or messages.
+    """
+    for attr in ("status_code", "code"):
+        value = getattr(exc, attr, None)
+        if isinstance(value, int) and 100 <= value <= 599:
+            return value
+    return None
+
+
 def classify_exception(provider: str, exc: Exception) -> ProviderError:
     """Map an arbitrary SDK exception to a safe, standardized provider error.
 
-    Classification is based on the exception's class name so it works without
-    importing (or installing) any specific vendor SDK. The returned message is
-    generic and contains no upstream text or credentials.
+    Classification uses the exception's class name first so it works without
+    importing any vendor SDK. When the class name is generic (for example
+    Gemini's ``ClientError``), an integer HTTP status on the exception is used
+    as a fallback. The returned message is generic and contains no upstream
+    text or credentials.
 
     Args:
         provider: Name of the provider that failed.
@@ -137,6 +152,21 @@ def classify_exception(provider: str, exc: Exception) -> ProviderError:
         or "internalserver" in name
         or "servererror" in name
     ):
+        return ProviderServiceError(
+            f"the '{provider}' provider is temporarily unavailable"
+        )
+
+    # Generic SDK errors (e.g. google.genai ClientError) carry an HTTP status.
+    status = _http_status(exc)
+    if status == 429:
+        return ProviderRateLimitError(f"the '{provider}' provider is rate limited")
+    if status in {401, 403}:
+        return ProviderAuthError(f"the '{provider}' provider rejected the credentials")
+    if status in {400, 404, 422}:
+        return ProviderBadRequestError(f"the '{provider}' request was invalid")
+    if status in {408}:
+        return ProviderTimeoutError(f"the '{provider}' request timed out")
+    if status in {500, 502, 503, 504}:
         return ProviderServiceError(
             f"the '{provider}' provider is temporarily unavailable"
         )

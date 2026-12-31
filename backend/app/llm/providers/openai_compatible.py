@@ -41,6 +41,17 @@ class OpenAICompatibleProvider(BaseLLMProvider):
         """Create and return the vendor SDK's async client."""
         raise NotImplementedError
 
+    def _extra_create_kwargs(
+        self, model: str, request: LLMRequest
+    ) -> dict[str, Any]:
+        """Provider/model-specific extra kwargs for ``chat.completions.create``.
+
+        The base implementation adds nothing. Subclasses override this to pass
+        parameters that only apply to certain models (e.g. ``reasoning_effort``
+        for reasoning models), without affecting providers that reject them.
+        """
+        return {}
+
     def _get_client(self) -> Any:
         """Return the injected client or lazily build the real SDK client."""
         if self._client is None:
@@ -64,21 +75,27 @@ class OpenAICompatibleProvider(BaseLLMProvider):
                 messages=messages,
                 temperature=request.temperature,
                 max_tokens=request.max_tokens,
+                **self._extra_create_kwargs(model, request),
             )
         except Exception as exc:  # noqa: BLE001 - normalized to ProviderError
             raise classify_exception(self.name, exc) from exc
         latency_ms = (time.perf_counter() - start) * 1000
 
         text = ""
+        finish_reason: str | None = None
         choices = getattr(response, "choices", None) or []
         if choices:
             message = getattr(choices[0], "message", None)
             text = getattr(message, "content", None) or ""
+            finish_reason = getattr(choices[0], "finish_reason", None)
 
         usage = getattr(response, "usage", None)
         input_tokens = getattr(usage, "prompt_tokens", None) if usage else None
         output_tokens = getattr(usage, "completion_tokens", None) if usage else None
         total_tokens = getattr(usage, "total_tokens", None) if usage else None
+        # Reasoning models report reasoning tokens under completion_tokens_details.
+        details = getattr(usage, "completion_tokens_details", None) if usage else None
+        reasoning_tokens = getattr(details, "reasoning_tokens", None) if details else None
 
         return LLMResponse(
             text=text,
@@ -89,4 +106,6 @@ class OpenAICompatibleProvider(BaseLLMProvider):
             total_tokens=total_tokens,
             latency_ms=round(latency_ms, 3),
             cost_usd=None,
+            finish_reason=finish_reason,
+            reasoning_tokens=reasoning_tokens,
         )
